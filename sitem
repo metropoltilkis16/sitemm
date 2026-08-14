@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="tr" id="app-root" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>İsmail Emre Arat - Yeni Mezun Dış Ticaret Portalı</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          },
+          fontSize: {
+            '3xs': '0.625rem',
+            '2xs': '0.6875rem',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+    
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :root[data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-header: #1e293b;
+      --bg-card: #1e293b;
+      --bg-input: #020617;
+      --bg-subcard: #0f172a;
+      --text-main: #f8fafc;
+      --border-color: #334155;
+      --stats-bg: #020617;
+    }
+
+    :root[data-theme="light"] {
+      --bg-body: #f1f5f9;
+      --bg-header: #ffffff;
+      --bg-card: #ffffff;
+      --bg-input: #f8fafc;
+      --bg-subcard: #f1f5f9;
+      --text-main: #0f172a;
+      --border-color: #cbd5e1;
+      --stats-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      overscroll-behavior-y: none;
+      word-break: break-word;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-card { background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-main); }
+    .theme-input { background-color: var(--bg-input); border-color: var(--border-color); color: var(--text-main); }
+    .theme-header { background-color: var(--bg-header); border-color: var(--border-color); color: var(--text-main); }
+    .theme-subcard { background-color: var(--bg-subcard); border-color: var(--border-color); }
+    .stats-container { background-color: var(--stats-bg); border-color: var(--border-color); }
+
+    .custom-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 99px; }
+
+    .btn-touch { transition: transform 0.1s ease, opacity 0.1s ease; }
+    .btn-touch:active { transform: scale(0.96); opacity: 0.9; }
+
+    .text-truncate-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="h-full flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- ÜST UYGULAMA BARI -->
+  <header class="theme-header border-b sticky top-0 z-40 px-3 py-2.5 shadow-md">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      
+      <div class="flex items-center space-x-2 min-w-0">
+        <div class="relative flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-xs shadow border border-slate-700">
+            İA
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-900 rounded-full"></span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs font-bold truncate flex items-center gap-1">
+            İsmail Emre Arat
+            <span class="bg-emerald-500/20 text-emerald-400 text-3xs px-1.5 py-0.2 rounded font-bold">Yeni Mezun</span>
+          </h1>
+          <p class="text-3xs opacity-70 truncate flex items-center gap-1">
+            <i class="fa-solid fa-graduation-cap text-brand-400"></i> Kütahya Dumlupınar Dış Ticaret '26
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-1.5 flex-shrink-0">
+        <button onclick="openYandexGuide()" class="btn-touch bg-red-600 hover:bg-red-500 text-white text-3xs font-bold px-2 py-1.5 rounded-xl shadow flex items-center gap-1">
+          <i class="fa-solid fa-compass"></i>
+          <span>Ana Ekrana Ekle</span>
+        </button>
+        
+        <button onclick="toggleTheme()" class="btn-touch theme-input p-2 rounded-xl border text-amber-500 text-xs shadow-inner" title="Temayı Değiştir">
+          <i id="theme-icon" class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- YANDEX BROWSER KURULUM REHBERİ MODALI -->
+  <div id="modal-yandex" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="theme-card rounded-2xl max-w-sm w-full p-4 border shadow-2xl text-xs space-y-3">
+      <div class="flex justify-between items-center border-b border-slate-700/40 pb-2">
+        <h3 class="font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-compass text-red-500"></i> Yandex Browser Ana Ekrana Ekleme
+        </h3>
+        <button onclick="closeYandexGuide()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-sm"></i></button>
+      </div>
+
+      <p class="leading-relaxed text-3xs opacity-80">
+        Yandex Browser kullanırken uygulama gibi kaydetmek için şu çok basit adımı izleyin:
+      </p>
+
+      <div class="space-y-2 theme-subcard p-3 rounded-xl border text-3xs">
+        <div class="flex items-start gap-2">
+          <span class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-3xs flex-shrink-0 mt-0.5">1</span>
+          <p>Ekranın <b>en sağ alt köşesindeki üç nokta (...)</b> simgesine dokunun.</p>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-3xs flex-shrink-0 mt-0.5">2</span>
+          <p>Açılan menüden <b>"Kısayol Ekle"</b> veya <b>"Ana Ekrana Ekle"</b> seçeneğine basın.</p>
+        </div>
+        <div class="flex items-start gap-2">
+          <span class="w-4 h-4 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-3xs flex-shrink-0 mt-0.5">3</span>
+          <p><b>Ekle</b> diyerek işlemi tamamlayın. Uygulamanız ana ekranda!</p>
+        </div>
+      </div>
+
+      <button onclick="closeYandexGuide()" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-xl font-bold btn-touch text-3xs">Anladım, Kapat</button>
+    </div>
+  </div>
+
+  <!-- STAJ VE ÖZET BARI -->
+  <section class="stats-container px-3 py-1.5 border-b">
+    <div class="max-w-3xl mx-auto flex items-center justify-between text-3xs px-1">
+      <span class="opacity-80 flex items-center gap-1">
+        <i class="fa-solid fa-briefcase text-brand-500"></i> Staj: <b>Aymes Ev Tekstili (20 Gün)</b>
+      </span>
+      <span class="opacity-80 flex items-center gap-1">
+        <i class="fa-solid fa-shield text-emerald-500"></i> B2 İngilizce & İSG
+      </span>
+    </div>
+  </section>
+
+  <!-- SAYAÇ BARI -->
+  <section class="stats-container px-3 py-1.5 border-b">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5 text-center">
+      <div onclick="filterByStatus('Tümü')" class="theme-card p-1.5 rounded-xl border cursor-pointer btn-touch">
+        <div id="stat-total" class="text-xs sm:text-sm font-extrabold text-brand-500">0</div>
+        <div class="text-3xs opacity-70 font-semibold">Tüm İlanlar</div>
+      </div>
+      <div onclick="filterByStatus('Başvuruldu')" class="theme-card p-1.5 rounded-xl border cursor-pointer btn-touch">
+        <div id="stat-applied" class="text-xs sm:text-sm font-extrabold text-sky-500">0</div>
+        <div class="text-3xs opacity-70 font-semibold">Başvuruldu</div>
+      </div>
+      <div onclick="filterByStatus('Mülakat')" class="theme-card p-1.5 rounded-xl border cursor-pointer btn-touch">
+        <div id="stat-interview" class="text-xs sm:text-sm font-extrabold text-amber-500">0</div>
+        <div class="text-3xs opacity-70 font-semibold">Mülakat</div>
+      </div>
+      <div onclick="filterByStatus('Kabul')" class="theme-card p-1.5 rounded-xl border cursor-pointer btn-touch">
+        <div id="stat-accepted" class="text-xs sm:text-sm font-extrabold text-emerald-500">0</div>
+        <div class="text-3xs opacity-70 font-semibold">Kabul</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İÇERİK ALANI -->
+  <main class="max-w-3xl mx-auto px-3 pt-3 pb-24 flex-grow w-full">
+
+    <!-- SEKMELER 1: İLANLAR -->
+    <section id="tab-jobs" class="tab-content space-y-2.5">
+      <div class="theme-card p-2.5 rounded-2xl border space-y-2">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="job-search" oninput="renderJobs()" placeholder="Firma adı, ilçe veya pozisyon ara..." class="w-full pl-8 pr-3 py-1.5 theme-input border rounded-xl text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto custom-scroll pb-0.5">
+          <select id="filter-chance" onchange="renderJobs()" class="theme-input border text-3xs font-bold text-emerald-500 rounded-lg py-1 px-2">
+            <option value="Tümü">Tüm Kabul İhtimalleri</option>
+            <option value="Yuksek">🟢 Yüksek İhtimal (%80+ Yeni Mezun)</option>
+            <option value="Orta">🟡 Orta İhtimal (%60-%75)</option>
+            <option value="Kurumsal">🔴 Kurumsal / Zorlu (%35-%50)</option>
+          </select>
+
+          <select id="filter-status-select" onchange="renderJobs()" class="theme-input border text-3xs font-semibold rounded-lg py-1 px-2">
+            <option value="Tümü">Tüm Başvuru Durumları</option>
+            <option value="Başvuruldu">Sadece Başvurulanlar</option>
+            <option value="Bekliyor">Henüz Başvurulmayanlar</option>
+            <option value="Mülakat">Mülakat Aşaması</option>
+          </select>
+
+          <select id="filter-region" onchange="renderJobs()" class="theme-input border text-3xs font-semibold rounded-lg py-1 px-2">
+            <option value="">Tüm Bursa Bölgeleri</option>
+            <option value="DOSAB">DOSAB / Demirtaş</option>
+            <option value="NOSAB">NOSAB / Nilüfer</option>
+            <option value="Gemlik">Gemlik Serbest Bölge</option>
+            <option value="İnegöl">İnegöl OSB</option>
+            <option value="Kestel">Kestel / Yıldırım</option>
+            <option value="BUTTİM">BUTTİM / Osmangazi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Canlı Arama Kısayolları -->
+      <div class="bg-gradient-to-r from-slate-900 via-brand-900 to-slate-900 p-2.5 rounded-2xl border border-brand-500/30 text-white flex items-center justify-between gap-2 shadow">
+        <div class="min-w-0">
+          <h4 class="text-xs font-bold flex items-center gap-1 truncate">
+            <i class="fa-solid fa-bolt text-amber-400"></i>
+            <span>Bursa Canlı İlan Portalları</span>
+          </h4>
+          <p class="text-3xs text-slate-300 truncate">Kariyer.net ve LinkedIn canlı filtreleri</p>
+        </div>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <a href="https://www.kariyer.net/is-ilanlari/bursa+dis-ticaret" target="_blank" rel="noopener noreferrer" class="bg-purple-600 hover:bg-purple-500 text-white text-3xs font-bold px-2 py-1 rounded-lg btn-touch inline-block">Kariyer.net</a>
+          <a href="https://www.linkedin.com/jobs/search/?keywords=D%C4%B1%C5%9F%20Ticaret&location=Bursa%2C%20Turkey" target="_blank" rel="noopener noreferrer" class="bg-blue-600 hover:bg-blue-500 text-white text-3xs font-bold px-2 py-1 rounded-lg btn-touch inline-block">LinkedIn</a>
+        </div>
+      </div>
+
+      <div id="jobs-list-container" class="space-y-2"></div>
+    </section>
+
+    <!-- SEKMELER 2: CRM -->
+    <section id="tab-tracker" class="tab-content hidden space-y-2.5">
+      <div class="theme-card p-2.5 rounded-2xl border flex items-center justify-between">
+        <div>
+          <h3 class="text-xs font-bold">Başvuru Takip Paneli (CRM)</h3>
+          <p class="text-3xs opacity-70">Başvuru durumlarınızı kolayca güncelleyin</p>
+        </div>
+        <button onclick="openAddModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-3xs font-bold px-2.5 py-1.5 rounded-xl btn-touch shadow">
+          + Yeni Firma Ekle
+        </button>
+      </div>
+
+      <div id="tracker-list-container" class="space-y-2"></div>
+
+      <div class="theme-card p-3 rounded-2xl border mt-3">
+        <h4 class="text-xs font-bold mb-1.5 flex items-center gap-1.5 border-b border-slate-700/40 pb-1.5">
+          <i class="fa-solid fa-clock-rotate-left text-brand-500"></i>
+          <span>İşlem Geçmişi (Aktivite Log)</span>
+        </h4>
+        <div id="activity-log" class="space-y-1 max-h-36 overflow-y-auto custom-scroll text-3xs opacity-80"></div>
+      </div>
+    </section>
+
+    <!-- SEKMELER 3: İK MAİL -->
+    <section id="tab-cover" class="tab-content hidden space-y-2.5">
+      <div class="theme-card p-3 rounded-2xl border space-y-2.5">
+        <div class="flex items-center justify-between border-b border-slate-700/40 pb-1.5">
+          <h3 class="text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-paper-plane text-emerald-500"></i>
+            <span>Yeni Mezun İK E-Posta Motoru</span>
+          </h3>
+          <div class="flex gap-1">
+            <button onclick="setCoverLang('TR')" id="btn-cover-tr" class="px-2 py-0.5 text-3xs font-bold rounded bg-brand-600 text-white">TR</button>
+            <button onclick="setCoverLang('EN')" id="btn-cover-en" class="px-2 py-0.5 text-3xs font-bold rounded theme-input text-slate-400">EN</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-3xs font-bold mb-0.5">Hedef Şirket Adı</label>
+          <input type="text" id="cover-company" placeholder="Örn: Ünsped Gümrük Müşavirliği" oninput="updateCoverText()" class="w-full p-2 theme-input border rounded-xl text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-3xs font-bold mb-0.5">Pozisyon</label>
+            <input type="text" id="cover-position" value="Dış Ticaret Operasyon Asistanı" oninput="updateCoverText()" class="w-full p-2 theme-input border rounded-xl text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-3xs font-bold mb-0.5">İK E-Posta Adresi</label>
+            <input type="email" id="cover-email" placeholder="ik@firma.com" class="w-full p-2 theme-input border rounded-xl text-xs font-medium focus:ring-2 focus:ring-brand-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-3xs font-bold mb-0.5">E-Posta Konusu (Subject)</label>
+          <div class="flex gap-1.5">
+            <input type="text" id="cover-subject" readonly class="w-full p-2 theme-input border rounded-xl text-xs font-semibold opacity-90">
+            <button onclick="copyField('cover-subject')" class="bg-slate-800 hover:bg-slate-700 text-white text-3xs px-3 rounded-xl font-bold btn-touch">Kopyala</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-3xs font-bold mb-0.5">E-Posta İçeriği (Ön Yazı)</label>
+          <textarea id="cover-body" rows="8" class="w-full p-2.5 theme-input border rounded-xl text-xs font-mono leading-relaxed focus:ring-2 focus:ring-brand-500 focus:outline-none custom-scroll"></textarea>
+        </div>
+
+        <div class="space-y-1.5 pt-1">
+          <button onclick="copyField('cover-body')" class="w-full bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-xl text-xs font-bold btn-touch flex items-center justify-center gap-1.5 shadow">
+            <i class="fa-regular fa-copy text-amber-400"></i> Metni Panoya Kopyala
+          </button>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <a id="btn-gmail-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-red-600 hover:bg-red-500 text-white py-2 rounded-xl text-3xs font-bold btn-touch flex items-center justify-center gap-1 shadow text-center">
+              <i class="fa-brands fa-google"></i> Gmail'de Aç
+            </a>
+            <a id="btn-mailto-link" href="#" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-xl text-3xs font-bold btn-touch flex items-center justify-center gap-1 shadow text-center">
+              <i class="fa-solid fa-envelope"></i> Mail Uygulaması
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKMELER 4: REHBER & AI -->
+    <section id="tab-tools" class="tab-content hidden space-y-2.5">
+      <div class="theme-card p-3 rounded-2xl border space-y-2">
+        <h3 class="text-xs font-bold flex items-center gap-1.5 border-b border-slate-700/40 pb-1.5">
+          <i class="fa-solid fa-compass text-brand-500"></i>
+          <span>Yeni Mezun İçin En Yüksek Kabul Kanalları</span>
+        </h3>
+
+        <div class="space-y-2 text-3xs">
+          <div class="theme-subcard p-2.5 rounded-2xl border space-y-1 border-l-4 border-l-emerald-500">
+            <div class="font-bold text-emerald-500">🟢 1. Gümrük Müşavirlikleri (%90 Kabul İhtimali)</div>
+            <p class="opacity-80">BUTTİM ve Osmangazi bölgesinde beyanname takibi, evrak arşivleme ve operasyon için doğrudan Dış Ticaret ön lisans mezunları alınmaktadır.</p>
+          </div>
+          <div class="theme-subcard p-2.5 rounded-2xl border space-y-1 border-l-4 border-l-emerald-500">
+            <div class="font-bold text-emerald-500">🟢 2. Freight Forwarder Acenteleri (%85 Kabul İhtimali)</div>
+            <p class="opacity-80">NOSAB ve Nilüfer'deki lojistik firmaları B2 İngilizce bilen yeni mezunları operasyon asistanı olarak değerlendirir.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="theme-card p-3 rounded-2xl border space-y-2">
+        <h3 class="text-xs font-bold flex items-center gap-1.5 border-b border-slate-700/40 pb-1.5">
+          <i class="fa-solid fa-calculator text-amber-500"></i>
+          <span>Bursa Dış Ticaret Maaş Skalası</span>
+        </h3>
+        <div class="theme-subcard p-2.5 rounded-xl border text-center">
+          <div class="text-3xs opacity-70">Yeni Mezun Tahmini Başlangıç Maaşı</div>
+          <div id="salary-result" class="text-sm font-extrabold text-emerald-500 mt-0.5">33.500 ₺ - 38.500 ₺</div>
+        </div>
+      </div>
+
+      <div class="theme-card p-3 rounded-2xl border space-y-2">
+        <h3 class="text-xs font-bold flex items-center gap-1.5 border-b border-slate-700/40 pb-1.5">
+          <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
+          <span>Gemini AI Dış Ticaret Asistanı</span>
+        </h3>
+        <textarea id="ai-prompt" rows="2" placeholder="Örn: 'Gümrük Müşavirliği mülakatında ne sorulur?'" class="w-full p-2 theme-input border rounded-xl text-xs focus:ring-2 focus:ring-purple-500 focus:outline-none"></textarea>
+        <button onclick="askGeminiAI()" id="btn-ask-ai" class="w-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold py-1.5 rounded-xl btn-touch shadow flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-sparkles"></i> Yapay Zekaya Sor
+        </button>
+        <div id="ai-response-box" class="hidden p-2.5 theme-subcard border rounded-xl text-xs">
+          <div id="ai-response-text" class="whitespace-pre-wrap leading-relaxed opacity-90"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- İLAN DETAY MODALI -->
+  <div id="modal-detail" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-3">
+    <div class="theme-card rounded-2xl max-w-lg w-full p-4 border shadow-2xl space-y-3 text-xs max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex justify-between items-start border-b border-slate-700/40 pb-2">
+        <div>
+          <span id="detail-chance" class="text-3xs font-bold px-2 py-0.5 rounded border">Kabul İhtimali</span>
+          <h3 id="detail-company" class="text-sm font-extrabold mt-1">Şirket Adı</h3>
+          <p id="detail-position" class="text-3xs opacity-80 font-medium">Pozisyon</p>
+        </div>
+        <button onclick="closeDetailModal()" class="text-slate-400 hover:text-rose-500 text-base p-1"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="space-y-2 text-3xs">
+        <div class="theme-subcard p-2.5 rounded-xl border space-y-1">
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-rose-500"></i> <b>Konum:</b> <span id="detail-location">-</span></div>
+          <div class="flex items-center gap-1.5"><i class="fa-regular fa-envelope text-brand-500"></i> <b>İK Mail:</b> <span id="detail-email" class="font-mono text-brand-500">-</span></div>
+          <div class="flex items-center gap-1.5"><i class="fa-solid fa-signal text-amber-500"></i> <b>Durum:</b> <span id="detail-status">-</span></div>
+        </div>
+        <div>
+          <h4 class="font-bold text-3xs mb-1"><i class="fa-solid fa-circle-info text-brand-500"></i> Yeni Mezun Analizi:</h4>
+          <p id="detail-notes" class="p-2.5 theme-subcard rounded-xl border leading-relaxed opacity-90 italic">Not yok.</p>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-slate-700/40 space-y-1.5">
+        <div class="grid grid-cols-2 gap-1.5">
+          <a id="btn-detail-link" href="#" target="_blank" rel="noopener noreferrer" class="bg-purple-600 hover:bg-purple-500 text-white py-2 rounded-xl font-bold text-3xs btn-touch flex items-center justify-center gap-1 text-center">
+            <i class="fa-solid fa-globe"></i> Bağlantıyı Aç
+          </a>
+          <button id="btn-detail-copy-link" onclick="" class="bg-slate-800 hover:bg-slate-700 text-white py-2 rounded-xl font-bold text-3xs btn-touch flex items-center justify-center gap-1">
+            <i class="fa-regular fa-copy"></i> Linki Kopyala
+          </button>
+        </div>
+        <button id="btn-detail-apply" onclick="" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-xl font-bold text-3xs btn-touch flex items-center justify-center gap-1.5 shadow">
+          <i class="fa-solid fa-paper-plane"></i> Bu Şirkete Mail Hazırla & Başvur
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALT MOBİL MENÜ -->
+  <nav class="theme-header border-t fixed bottom-0 left-0 right-0 z-40 shadow-2xl">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 text-center py-1">
+      <button onclick="switchTab('tab-jobs')" id="nav-tab-jobs" class="nav-item active text-brand-500 py-1.5 flex flex-col items-center justify-center btn-touch">
+        <i class="fa-solid fa-briefcase text-base mb-0.5"></i>
+        <span class="text-3xs font-bold">İlanlar</span>
+      </button>
+      <button onclick="switchTab('tab-tracker')" id="nav-tab-tracker" class="nav-item text-slate-400 py-1.5 flex flex-col items-center justify-center btn-touch">
+        <i class="fa-solid fa-list-check text-base mb-0.5"></i>
+        <span class="text-3xs font-bold">Takip (CRM)</span>
+      </button>
+      <button onclick="switchTab('tab-cover')" id="nav-tab-cover" class="nav-item text-slate-400 py-1.5 flex flex-col items-center justify-center btn-touch">
+        <i class="fa-solid fa-envelope-open-text text-base mb-0.5"></i>
+        <span class="text-3xs font-bold">İK Mail</span>
+      </button>
+      <button onclick="switchTab('tab-tools')" id="nav-tab-tools" class="nav-item text-slate-400 py-1.5 flex flex-col items-center justify-center btn-touch">
+        <i class="fa-solid fa-screwdriver-wrench text-base mb-0.5"></i>
+        <span class="text-3xs font-bold">Rehber & AI</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- YENİ FİRMA MODALI -->
+  <div id="modal-add" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="theme-card rounded-2xl max-w-md w-full p-4 border shadow-2xl space-y-2 text-xs">
+      <div class="flex justify-between items-center border-b border-slate-700/40 pb-1.5">
+        <h3 class="font-bold">Yeni İlan / Firma Ekle</h3>
+        <button onclick="closeAddModal()" class="text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-sm"></i></button>
+      </div>
+
+      <form onsubmit="handleAddForm(event)" class="space-y-2">
+        <div>
+          <label class="block text-3xs font-semibold mb-0.5">Şirket Adı *</label>
+          <input type="text" id="add-company" required placeholder="Örn: Sotaş Dış Ticaret" class="w-full p-1.5 theme-input border rounded-xl">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-3xs font-semibold mb-0.5">Sektör</label>
+            <select id="add-sector" class="w-full p-1.5 theme-input border rounded-xl">
+              <option value="Tekstil">Tekstil & Ev Tekstili</option>
+              <option value="Lojistik">Lojistik / Forwarder</option>
+              <option value="Otomotiv">Otomotiv Yan Sanayi</option>
+              <option value="Gümrük">Gümrük Müşavirliği</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-3xs font-semibold mb-0.5">Bölge</label>
+            <input type="text" id="add-location" placeholder="Örn: BUTTİM" class="w-full p-1.5 theme-input border rounded-xl">
+          </div>
+        </div>
+        <div>
+          <label class="block text-3xs font-semibold mb-0.5">Pozisyon</label>
+          <input type="text" id="add-position" value="Dış Ticaret Operasyon Asistanı" class="w-full p-1.5 theme-input border rounded-xl">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-3xs font-semibold mb-0.5">İK E-Posta</label>
+            <input type="email" id="add-email" placeholder="ik@firma.com" class="w-full p-1.5 theme-input border rounded-xl">
+          </div>
+          <div>
+            <label class="block text-3xs font-semibold mb-0.5">İlan Linki</label>
+            <input type="url" id="add-link" placeholder="https://..." class="w-full p-1.5 theme-input border rounded-xl">
+          </div>
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" onclick="closeAddModal()" class="px-3 py-1 bg-slate-800 text-white rounded-xl font-bold btn-touch">İptal</button>
+          <button type="submit" class="px-4 py-1 bg-emerald-600 text-white font-bold rounded-xl btn-touch">Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-3 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-2xs font-bold px-4 py-1.5 rounded-full shadow-2xl z-50 opacity-0 pointer-events-none transition-all duration-300 border border-slate-700 flex items-center gap-1.5">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-text">İşlem Başarılı</span>
+  </div>
+
+  <script>
+    const defaultJobs = [
+      { id: "b1", company: "Ünsped Gümrük Müşavirliği", sector: "Gümrük", location: "Bursa / BUTTİM", position: "Gümrük Operasyon Elemanı (Yetiştirilmek Üzere)", email: "bursa@ugm.com.tr", link: "https://www.ugm.com.tr/", notes: "YENİ MEZUN İÇİN FIRSAT: BUTTİM'de gümrük beyannamesi, evrak arşivleme ve saha takibi için Dumlupınar mezunlarını tercih ediyorlar.", chance: "Yuksek", chancePercent: "%95 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b2", company: "Kuehne + Nagel Bursa", sector: "Lojistik", location: "Bursa / Nilüfer", position: "Junior Freight Forwarder Operasyon Elemanı", email: "info.bursa@kuehne-nagel.com", link: "https://home.kuehne-nagel.com/", notes: "B2 İngilizceniz sayesinde müşteri ilişkileri ve karayolu/denizyolu evrak operasyonunda avantajlısınız.", chance: "Yuksek", chancePercent: "%90 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b3", company: "Ekol Lojistik Bursa", sector: "Lojistik", location: "Bursa / NOSAB", position: "Lojistik & CMR Evrak Operasyon Asistanı", email: "bursa.ik@ekol.com", link: "https://www.ekol.com/", notes: "NOSAB lojistik merkezinde nakliye takibi ve çeki listesi kontrolü. Yetiştirilmek üzere alım yapıyorlar.", chance: "Yuksek", chancePercent: "%88 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b4", company: "Borusan Lojistik Gemlik", sector: "Lojistik", location: "Bursa / Gemlik Serbest Bölge", position: "Lojistik Operasyon Müşteri Temsilcisi Yrd.", email: "gemlik.ik@borusan.com", link: "https://www.borusanlojistik.com/", notes: "Gemlik limanı serbest bölge gümrükleme ve sevkiyat takibi. B sınıfı ehliyetiniz avantaj.", chance: "Yuksek", chancePercent: "%85 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b5", company: "Sanko Tekstil Bursa", sector: "Tekstil", location: "Bursa / İnegöl", position: "Dış Ticaret Evrak & İhracat Destek Elemanı", email: "ik@sanko.com.tr", link: "https://www.sanko.com.tr/", notes: "Aymes Ev Tekstili staj tecrübeniz evrak hazırlama kısmında birebir uyumlu.", chance: "Orta", chancePercent: "%75 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b6", company: "İnegöl Mobilya İhracatçılar Birl.", sector: "Diğer", location: "Bursa / İnegöl OSB", position: "İhracat Satış & Operasyon Destek", email: "ik@inegolexport.com", link: "https://www.inegol.org.tr/", notes: "İnegöl'de orta ölçekli mobilya üreticileri çeki listesi ve konteyner takibi yapacak yeni mezun arıyor.", chance: "Orta", chancePercent: "%70 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b7", company: "Korteks Mensucat (Zorlu)", sector: "Tekstil", location: "Bursa / DOSAB", position: "İhracat Operasyon Elemanı Yrd.", email: "ik.korteks@zorlu.com", link: "https://www.korteks.com.tr/", notes: "DOSAB tekstil ihracat devi. Ev tekstili stajınız öne çıkar.", chance: "Orta", chancePercent: "%65 Kabul İhtimali", status: "Bekliyor" },
+      { id: "b8", company: "Yeşim Tekstil A.Ş.", sector: "Tekstil", location: "Bursa / OSB", position: "Dış Ticaret Operasyon Asistanı", email: "ik@yesim.com", link: "https://www.yesim.com/kariyer", notes: "Kurumsal giyim devi. Genel başvuru ve dönemsel yeni mezun ihracat asistanı alımları.", chance: "Kurumsal", chancePercent: "%45 Kabul İhtimali", status: "Bekliyor" }
+    ];
+
+    let jobs = [];
+    let activityLogs = [];
+    let currentCoverLang = 'TR';
+
+    window.onload = function() {
+      loadData();
+      renderJobs();
+      renderTracker();
+      updateStats();
+      renderLogs();
+      updateCoverText();
+    };
+
+    function loadData() {
+      const storedJobs = localStorage.getItem('emre_bursa_jobs_v11');
+      if (storedJobs) {
+        try { jobs = JSON.parse(storedJobs); } catch(e) { jobs = [...defaultJobs]; }
+      } else {
+        jobs = [...defaultJobs];
+        saveData();
+      }
+
+      const storedLogs = localStorage.getItem('emre_logs_v11');
+      if (storedLogs) {
+        try { activityLogs = JSON.parse(storedLogs); } catch(e) { activityLogs = []; }
+      } else {
+        addLog('Yeni mezun CV verilerinizle sistem yüklendi.');
+      }
+    }
+
+    function saveData() {
+      localStorage.setItem('emre_bursa_jobs_v11', JSON.stringify(jobs));
+      localStorage.setItem('emre_logs_v11', JSON.stringify(activityLogs));
+      updateStats();
+    }
+
+    function addLog(msg) {
+      const time = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      activityLogs.unshift({ time, msg });
+      if (activityLogs.length > 30) activityLogs.pop();
+      localStorage.setItem('emre_logs_v11', JSON.stringify(activityLogs));
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const container = document.getElementById('activity-log');
+      if (activityLogs.length === 0) {
+        container.innerHTML = '<div class="opacity-60">Henüz işlem yok.</div>';
+        return;
+      }
+      container.innerHTML = activityLogs.map(l => `
+        <div class="flex items-center justify-between border-b border-slate-700/30 pb-1">
+          <span class="font-medium">${escapeHtml(l.msg)}</span>
+          <span class="font-mono text-3xs opacity-60">${l.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderJobs() {
+      const container = document.getElementById('jobs-list-container');
+      const search = document.getElementById('job-search').value.toLowerCase();
+      const chanceFilter = document.getElementById('filter-chance').value;
+      const statusFilter = document.getElementById('filter-status-select').value;
+      const region = document.getElementById('filter-region').value;
+
+      const filtered = jobs.filter(j => {
+        const mSearch = j.company.toLowerCase().includes(search) || j.position.toLowerCase().includes(search) || j.location.toLowerCase().includes(search);
+        const mChance = chanceFilter === 'Tümü' || j.chance === chanceFilter;
+        const mStatus = statusFilter === 'Tümü' || j.status === statusFilter;
+        const mRegion = !region || j.location.toLowerCase().includes(region.toLowerCase());
+        return mSearch && mChance && mStatus && mRegion;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="theme-card p-5 rounded-2xl text-center border">
+            <i class="fa-solid fa-folder-open text-2xl mb-1 opacity-50"></i>
+            <p class="text-xs font-bold">Filtrenize Uygun İlan Bulunamadı</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(j => `
+        <div class="theme-card p-2.5 rounded-2xl border shadow-sm space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h4 class="text-xs font-bold truncate">${escapeHtml(j.company)}</h4>
+                ${getChanceBadgeHTML(j.chance, j.chancePercent)}
+              </div>
+              <p class="text-3xs font-medium opacity-80 mt-0.5 truncate">${escapeHtml(j.position)}</p>
+            </div>
+            ${getStatusBadgeHTML(j.status)}
+          </div>
+
+          <p class="text-3xs opacity-80 theme-subcard p-1 rounded-xl border flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-rose-500"></i>
+            <span class="truncate">${escapeHtml(j.location)}</span>
+          </p>
+
+          ${j.notes ? `<p class="text-3xs opacity-80 italic text-truncate-2 bg-emerald-500/10 p-1.5 rounded-lg border border-emerald-500/20 text-emerald-400">"${escapeHtml(j.notes)}"</p>` : ''}
+
+          <div class="pt-1.5 border-t border-slate-700/30 flex items-center justify-between gap-2">
+            <button onclick="openDetailModal('${j.id}')" class="text-3xs font-bold text-brand-500 hover:underline flex items-center gap-1">
+              <i class="fa-solid fa-circle-info"></i> <span>İncele & Detay</span>
+            </button>
+            <button onclick="quickApply('${j.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-3xs font-bold px-2.5 py-1 rounded-xl btn-touch shadow flex items-center gap-1">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>Hızlı Başvur (Mail)</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTracker() {
+      const container = document.getElementById('tracker-list-container');
+      container.innerHTML = jobs.map(j => `
+        <div class="theme-card p-2.5 rounded-2xl border space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h4 class="text-xs font-bold truncate">${escapeHtml(j.company)}</h4>
+              <p class="text-3xs opacity-70 truncate">${escapeHtml(j.position)} • ${escapeHtml(j.location)}</p>
+            </div>
+            <button onclick="deleteJob('${j.id}')" class="text-slate-400 hover:text-rose-500 text-xs p-1"><i class="fa-solid fa-trash-can"></i></button>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-700/30">
+            <span class="text-3xs font-bold">Durum:</span>
+            <select onchange="changeStatus('${j.id}', this.value)" class="text-3xs font-bold rounded-lg px-2 py-0.5 border focus:outline-none cursor-pointer ${getStatusSelectColor(j.status)}">
+              <option value="Bekliyor" ${j.status === 'Bekliyor' ? 'selected' : ''}>Bekliyor</option>
+              <option value="Başvuruldu" ${j.status === 'Başvuruldu' ? 'selected' : ''}>Başvuruldu / Mail Atıldı</option>
+              <option value="Mülakat" ${j.status === 'Mülakat' ? 'selected' : ''}>Mülakat</option>
+              <option value="Kabul" ${j.status === 'Kabul' ? 'selected' : ''}>Kabul</option>
+              <option value="Red" ${j.status === 'Red' ? 'selected' : ''}>Red</option>
+            </select>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDetailModal(id) {
+      const j = jobs.find(item => item.id === id);
+      if (!j) return;
+      document.getElementById('detail-company').innerText = j.company;
+      document.getElementById('detail-position').innerText = j.position;
+      document.getElementById('detail-location').innerText = j.location;
+      document.getElementById('detail-email').innerText = j.email || 'Belirtilmedi';
+      document.getElementById('detail-status').innerText = j.status;
+      document.getElementById('detail-notes').innerText = j.notes || 'Yeni mezun alımına uygun pozisyon.';
+
+      const chanceBadge = document.getElementById('detail-chance');
+      chanceBadge.innerText = j.chancePercent || '%70 Kabul İhtimali';
+      chanceBadge.className = j.chance === 'Yuksek' ? 'bg-emerald-500/20 text-emerald-400 text-3xs font-bold px-2 py-0.5 rounded border border-emerald-400/30' : 'bg-amber-500/20 text-amber-400 text-3xs font-bold px-2 py-0.5 rounded border border-amber-400/30';
+
+      const btnLink = document.getElementById('btn-detail-link');
+      const btnCopyLink = document.getElementById('btn-detail-copy-link');
+      const btnApply = document.getElementById('btn-detail-apply');
+
+      if (j.link) {
+        btnLink.href = j.link;
+        btnCopyLink.onclick = function() { copyTextToClipboard(j.link); };
+      } else {
+        btnLink.href = "#";
+      }
+
+      btnApply.onclick = function() {
+        closeDetailModal();
+        quickApply(j.id);
+      };
+
+      document.getElementById('modal-detail').classList.remove('hidden');
+      addLog(`"${j.company}" detayları incelendi.`);
+    }
+
+    function closeDetailModal() { document.getElementById('modal-detail').classList.add('hidden'); }
+
+    function changeStatus(id, newStatus) {
+      const job = jobs.find(j => j.id === id);
+      if (job) {
+        job.status = newStatus;
+        saveData();
+        renderJobs();
+        renderTracker();
+        addLog(`"${job.company}" durumu "${newStatus}" yapıldı.`);
+        showToast(`Durum: ${newStatus}`);
+      }
+    }
+
+    function filterByStatus(statusName) {
+      switchTab('tab-jobs');
+      document.getElementById('filter-status-select').value = statusName;
+      renderJobs();
+      showToast(`${statusName} İlanları Listelendi`);
+    }
+
+    function deleteJob(id) {
+      const job = jobs.find(j => j.id === id);
+      if (confirm('Bu ilanı silmek istiyor musunuz?')) {
+        jobs = jobs.filter(j => j.id !== id);
+        saveData();
+        renderJobs();
+        renderTracker();
+        addLog(`"${job ? job.company : 'İlan'}" silindi.`);
+        showToast('İlan silindi.');
+      }
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').innerText = jobs.length;
+      document.getElementById('stat-applied').innerText = jobs.filter(j => j.status === 'Başvuruldu').length;
+      document.getElementById('stat-interview').innerText = jobs.filter(j => j.status === 'Mülakat').length;
+      document.getElementById('stat-accepted').innerText = jobs.filter(j => j.status === 'Kabul').length;
+    }
+
+    function getChanceBadgeHTML(chance, text) {
+      if (chance === 'Yuksek') {
+        return `<span class="bg-emerald-500/20 text-emerald-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-emerald-400/30"><i class="fa-solid fa-circle-check"></i> ${escapeHtml(text)}</span>`;
+      } else if (chance === 'Orta') {
+        return `<span class="bg-amber-500/20 text-amber-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-amber-400/30"><i class="fa-solid fa-circle-minus"></i> ${escapeHtml(text)}</span>`;
+      } else {
+        return `<span class="bg-rose-500/20 text-rose-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-rose-400/30"><i class="fa-solid fa-circle-exclamation"></i> ${escapeHtml(text)}</span>`;
+      }
+    }
+
+    function getStatusBadgeHTML(status) {
+      switch(status) {
+        case 'Başvuruldu': return '<span class="bg-sky-500/20 text-sky-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-sky-400/30">Başvuruldu</span>';
+        case 'Mülakat': return '<span class="bg-amber-500/20 text-amber-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-amber-400/30">Mülakat</span>';
+        case 'Kabul': return '<span class="bg-emerald-500/20 text-emerald-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-emerald-400/30">Kabul</span>';
+        case 'Red': return '<span class="bg-rose-500/20 text-rose-400 text-3xs font-bold px-1.5 py-0.2 rounded border border-rose-400/30">Olumsuz</span>';
+        default: return '<span class="bg-slate-700/50 text-slate-300 text-3xs font-bold px-1.5 py-0.2 rounded border border-slate-600">Bekliyor</span>';
+      }
+    }
+
+    function getStatusSelectColor(status) {
+      switch(status) {
+        case 'Başvuruldu': return 'bg-sky-950 text-sky-300 border-sky-800';
+        case 'Mülakat': return 'bg-amber-950 text-amber-300 border-amber-800';
+        case 'Kabul': return 'bg-emerald-950 text-emerald-300 border-emerald-800';
+        case 'Red': return 'bg-rose-950 text-rose-300 border-rose-800';
+        default: return 'bg-slate-900 text-slate-300 border-slate-700';
+      }
+    }
+
+    function quickApply(id) {
+      const job = jobs.find(j => j.id === id);
+      if (!job) return;
+      document.getElementById('cover-company').value = job.company;
+      document.getElementById('cover-position').value = job.position;
+      document.getElementById('cover-email').value = job.email || '';
+      updateCoverText();
+      switchTab('tab-cover');
+
+      if (job.status === 'Bekliyor') {
+        job.status = 'Başvuruldu';
+        saveData();
+        renderJobs();
+        renderTracker();
+      }
+      showToast(`Mail taslağı "${job.company}" için hazır.`);
+    }
+
+    function setCoverLang(lang) {
+      currentCoverLang = lang;
+      document.getElementById('btn-cover-tr').className = lang === 'TR' ? 'px-2 py-0.5 text-3xs font-bold rounded bg-brand-600 text-white' : 'px-2 py-0.5 text-3xs font-bold rounded theme-input text-slate-400';
+      document.getElementById('btn-cover-en').className = lang === 'EN' ? 'px-2 py-0.5 text-3xs font-bold rounded bg-brand-600 text-white' : 'px-2 py-0.5 text-3xs font-bold rounded theme-input text-slate-400';
+      updateCoverText();
+    }
+
+    function updateCoverText() {
+      const company = document.getElementById('cover-company').value || 'Şirketiniz';
+      const position = document.getElementById('cover-position').value || 'Dış Ticaret Operasyon Asistanı';
+      const email = document.getElementById('cover-email').value;
+
+      let subject = '';
+      let body = '';
+
+      if (currentCoverLang === 'TR') {
+        subject = `İş Başvurusu: ${position} (Yeni Mezun) - İsmail Emre Arat`;
+        body = `Sayın İnsan Kaynakları Yetkilisi / ${company} Yönetimi,
+
+${company} bünyesinde yetiştirilmek üzere veya açık bulunan "${position}" pozisyonu için başvuruda bulunmak istiyorum.
+
+2026 yılında Kütahya Dumlupınar Üniversitesi Dış Ticaret Ön Lisans programından başarıyla mezun oldum. Aymes Ev Tekstili bünyesinde tamamladığım zorunlu dış ticaret stajım sürecinde; ithalat ve ihracat evraklarının düzenlenmesi, çeki listesi takibi, lojistik ve gümrük birimleriyle saha koordinasyonu konularında bizzat pratik tecrübe edindim.
+
+Bursa / Yıldırım'da ikamet etmekteyim. B2 seviyesinde akıcı İngilizce bilgisine, B sınıfı aktif sürücü belgesine ve İSG Sertifikasına sahibim. Öğrenmeye açık ve takım çalışmasına yüksek uyum sağlayan biriyim.
+
+Özgeçmişim ekte bilgilerinize sunulmuştur. Detayları mülakatta paylaşmaktan memnuniyet duyarım.
+
+Saygılarımla,
+
+İsmail Emre Arat
+Dış Ticaret Mezunu
+Tel: 0542 372 07 16
+E-posta: emreaarat3@gmail.com
+Lokasyon: Yıldırım / BURSA`;
+      } else {
+        subject = `Job Application: ${position} (Fresh Graduate) - İsmail Emre Arat`;
+        body = `Dear Hiring Manager / HR Team at ${company},
+
+I am writing to express my strong interest in the "${position}" position within your organization.
+
+I recently graduated from Kutahya Dumlupinar University with an Associate Degree in Foreign Trade. During my compulsory internship at Aymes Home Textile in Bursa, I gained hands-on experience in import/export documentation, shipping list preparation, and coordination with customs/logistics teams.
+
+Qualifications:
+- Fresh Graduate with practical internship experience
+- B2 Upper-Intermediate English Proficiency
+- Active Class B Driver's License (Based in Bursa)
+- Occupational Health & Safety (OHS) Certificate
+
+My resume is attached for your review. I look forward to the possibility of discussing how my background meets your needs.
+
+Best regards,
+
+İsmail Emre Arat
+Phone: +90 542 372 07 16
+Email: emreaarat3@gmail.com
+Location: Bursa, Turkey`;
+      }
+
+      document.getElementById('cover-subject').value = subject;
+      document.getElementById('cover-body').value = body;
+
+      const mailtoUrl = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('btn-mailto-link').href = mailtoUrl;
+
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      document.getElementById('btn-gmail-link').href = gmailUrl;
+    }
+
+    function copyField(id) {
+      const el = document.getElementById(id);
+      copyTextToClipboard(el.value);
+    }
+
+    function copyTextToClipboard(text) {
+      if (!text) return;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Panoya Kopyalandı!');
+      } catch (err) {
+        showToast('Kopyalanamadı');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    async function askGeminiAI() {
+      const prompt = document.getElementById('ai-prompt').value.trim();
+      const btn = document.getElementById('btn-ask-ai');
+      const box = document.getElementById('ai-response-box');
+      const text = document.getElementById('ai-response-text');
+      if (!prompt) { showToast('Lütfen soru yazın'); return; }
+
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Düşünüyor...`;
+      box.classList.remove('hidden');
+      text.innerText = "Gemini yanıt hazırlıyor...";
+
+      const apiKey = ""; 
+      const systemPrompt = "Sen İsmail Emre Arat'ın (Bursa'da yaşayan, Dış Ticaret yeni mezun, Aymes Ev Tekstili stajyer geçmişli, B2 İngilizceli genç yetenek) kişisel kariyer mentorusun. Soruları öz, Türkçe ve profesyonel yanıtla.";
+
+      let retries = 0;
+      const delays = [1000, 2000, 4000, 8000, 16000];
+
+      async function makeCall() {
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              systemInstruction: { parts: [{ text: systemPrompt }] }
+            })
+          });
+
+          if (!res.ok && retries < 5) {
+            await new Promise(r => setTimeout(r, delays[retries++]));
+            return makeCall();
+          }
+
+          const data = await res.json();
+          text.innerText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Yanıt alınamadı.";
+        } catch(e) {
+          if (retries < 5) {
+            await new Promise(r => setTimeout(r, delays[retries++]));
+            return makeCall();
+          }
+          text.innerText = "Bağlantı hatası oluştu.";
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> Yapay Zekaya Sor`;
+        }
+      }
+      makeCall();
+    }
+
+    function toggleTheme() {
+      const html = document.getElementById('app-root');
+      const icon = document.getElementById('theme-icon');
+      const currentTheme = html.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        html.setAttribute('data-theme', 'light');
+        icon.className = 'fa-solid fa-moon text-slate-700';
+        showToast('Aydınlık Tema');
+      } else {
+        html.setAttribute('data-theme', 'dark');
+        icon.className = 'fa-solid fa-sun text-amber-500';
+        showToast('Karanlık Tema');
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('text-brand-500');
+        el.classList.add('text-slate-400');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+      const navBtn = document.getElementById('nav-' + tabId);
+      if (navBtn) {
+        navBtn.classList.remove('text-slate-400');
+        navBtn.classList.add('text-brand-500');
+      }
+    }
+
+    function openAddModal() { document.getElementById('modal-add').classList.remove('hidden'); }
+    function closeAddModal() { document.getElementById('modal-add').classList.add('hidden'); }
+    function openYandexGuide() { document.getElementById('modal-yandex').classList.remove('hidden'); }
+    function closeYandexGuide() { document.getElementById('modal-yandex').classList.add('hidden'); }
+
+    function handleAddForm(e) {
+      e.preventDefault();
+      const newJob = {
+        id: "job_" + Date.now(),
+        company: document.getElementById('add-company').value,
+        sector: document.getElementById('add-sector').value,
+        location: document.getElementById('add-location').value || 'Bursa',
+        position: document.getElementById('add-position').value || 'Dış Ticaret Operasyon Asistanı',
+        email: document.getElementById('add-email').value,
+        link: document.getElementById('add-link').value,
+        notes: 'Manuel eklendi.',
+        chance: 'Yuksek',
+        chancePercent: '%80 Kabul İhtimali',
+        status: 'Bekliyor'
+      };
+      jobs.unshift(newJob);
+      saveData();
+      renderJobs();
+      renderTracker();
+      closeAddModal();
+      showToast('Firma Eklendi!');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').innerText = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
+
